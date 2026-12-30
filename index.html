@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Francisco & Nereida | Nuestra Boda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --ink: #22201d;
+      --muted: #6c655c;
+      --gold: #b89356;
+      --gold-dark: #94723c;
+      --line: #e6dfd3;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 500;
+    }
+
+    /* Elementos decorativos laterales dinámicos (se mueven a los costados al bajar) */
+    .side-decor {
+      position: fixed;
+      top: 50%;
+      width: 140px;
+      height: 360px;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.45;
+      transition: transform 0.1s linear;
+      will-change: transform;
+    }
+    .side-decor.left {
+      left: -20px;
+      transform: translateY(-50%) translateX(0px);
+    }
+    .side-decor.right {
+      right: -20px;
+      transform: translateY(-50%) translateX(0px) scaleX(-1);
+    }
+    @media (max-width: 768px) {
+      .side-decor { width: 70px; opacity: 0.28; }
+      .side-decor.left { left: -12px; }
+      .side-decor.right { right: -12px; }
+    }
+
+    /* Contenedor principal */
+    main {
+      position: relative;
+      z-index: 3;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 20px 100px;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px 16px;
+    }
+
+    .eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 9vw, 5.4rem);
+      line-height: 1.05;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .amp {
+      color: var(--gold);
+      font-style: italic;
+      display: inline-block;
+      margin: 0 6px;
+    }
+
+    .date-pill {
+      margin-top: 18px;
+      padding: 10px 26px;
+      border-top: 1px solid var(--gold);
+      border-bottom: 1px solid var(--gold);
+      font-size: 0.95rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .scroll-hint {
+      margin-top: 48px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    /* Tarjetas */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 36px 28px;
+      margin: 28px 0;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(34, 32, 29, 0.04);
+    }
+
+    .card h2 {
+      font-size: 2.3rem;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .divider {
+      width: 56px;
+      height: 1px;
+      background: var(--gold);
+      margin: 14px auto 22px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 520px;
+      margin: 0 auto 12px;
+    }
+
+    /* Contador Regresivo */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      max-width: 480px;
+      margin: 22px auto 6px;
+    }
+    .count-box {
+      background: #faf7f2;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 8px;
+    }
+    .count-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.9rem, 5vw, 2.6rem);
+      font-weight: 600;
+      color: var(--gold-dark);
+      line-height: 1;
+      display: block;
+    }
+    .count-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 6px;
+      display: block;
+    }
+    @media (max-width: 420px) {
+      .countdown-grid { gap: 8px; }
+      .count-box { padding: 12px 4px; }
+    }
+
+    /* Botones principales de RSVP */
+    .rsvp-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .btn {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 15px 28px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      min-width: 210px;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .btn-primary:hover {
+      background: var(--gold-dark);
+      border-color: var(--gold-dark);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+    }
+    .btn-outline:hover {
+      background: #f3ede3;
+    }
+
+    /* Formulario dinámico */
+    .rsvp-form {
+      display: none;
+      text-align: left;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+    .rsvp-form.active { display: block; }
+
+    .field { margin-bottom: 16px; }
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .field input, .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.96rem;
+      color: var(--ink);
+      background: #fdfbf8;
+    }
+    .field input:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: #fff;
+    }
+
+    .guests-box {
+      background: #faf7f2;
+      border: 1px dashed var(--gold);
+      border-radius: 12px;
+      padding: 18px;
+      margin: 18px 0;
+    }
+    .guests-box h3 {
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+    }
+    .guests-note {
+      font-size: 0.82rem !important;
+      margin-bottom: 14px !important;
+      text-align: left;
+    }
+
+    .status-msg {
+      display: none;
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      text-align: center;
+    }
+    .status-msg.ok { display: block; background: #edf6ee; color: #225429; border: 1px solid #b7dbb9; }
+    .status-msg.err { display: block; background: #fdf0ef; color: #7a231d; border: 1px solid #ecc0bc; }
+
+    /* Botón flotante de música */
+    .music-btn {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      border: 1px solid var(--gold);
+      box-shadow: 0 10px 24px rgba(34, 32, 29, 0.22);
+      cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: transform 0.2s ease, background 0.25s ease;
+    }
+    .music-btn:hover {
+      background: var(--gold-dark);
+      transform: translateY(-2px);
+    }
+    .eq-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 14px;
+    }
+    .eq-bars span {
+      display: block;
+      width: 2.5px;
+      height: 5px;
+      background: var(--gold);
+      border-radius: 2px;
+      transition: height 0.2s ease;
+    }
+    .music-btn.playing .eq-bars span {
+      animation: eqBounce 0.9s infinite ease-in-out;
+    }
+    .music-btn.playing .eq-bars span:nth-child(2) { animation-delay: 0.2s; }
+    .music-btn.playing .eq-bars span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Audio de fondo (coloca tu archivo musica.mp3 en la misma carpeta que este index.html) -->
+  <audio id="bgMusic" loop preload="metadata">
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Botón flotante de música -->
+  <button type="button" class="music-btn" id="musicBtn" onclick="toggleMusic()" aria-label="Reproducir o pausar música">
+    <span class="eq-bars" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+    <span id="musicLabel">Música</span>
+  </button>
+
+  <!-- Decoraciones SVG elegantes que se abren a los costados al bajar -->
+  <svg class="side-decor left" id="decorLeft" viewBox="0 0 120 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M18 300C40 240 20 170 65 110C90 76 92 40 78 14" stroke="#B89356" stroke-width="1.5"/>
+    <path d="M40 220C14 208 6 184 18 168C34 176 44 198 40 220Z" fill="#B89356" fill-opacity="0.22" stroke="#B89356" stroke-width="1"/>
+    <path d="M52 150C84 146 102 126 98 106C76 108 58 126 52 150Z" fill="#B89356" fill-opacity="0.22" stroke="#B89356" stroke-width="1"/>
+    <path d="M68 88C46 72 44 48 60 36C74 48 76 68 68 88Z" fill="#B89356" fill-opacity="0.22" stroke="#B89356" stroke-width="1"/>
+  </svg>
+
+  <svg class="side-decor right" id="decorRight" viewBox="0 0 120 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M18 300C40 240 20 170 65 110C90 76 92 40 78 14" stroke="#B89356" stroke-width="1.5"/>
+    <path d="M40 220C14 208 6 184 18 168C34 176 44 198 40 220Z" fill="#B89356" fill-opacity="0.22" stroke="#B89356" stroke-width="1"/>
+    <path d="M52 150C84 146 102 126 98 106C76 108 58 126 52 150Z" fill="#B89356" fill-opacity="0.22" stroke="#B89356" stroke-width="1"/>
+    <path d="M68 88C46 72 44 48 60 36C74 48 76 68 68 88Z" fill="#B89356" fill-opacity="0.22" stroke="#B89356" stroke-width="1"/>
+  </svg>
+
+  <main>
+    <!-- Portada -->
+    <section class="hero">
+      <div class="eyebrow">Nuestra Boda</div>
+      <h1>Francisco <span class="amp">&amp;</span> Nereida</h1>
+      <p class="serif" style="font-size:1.35rem; color:var(--muted); max-width:440px;">
+        Con inmensa alegría queremos compartir con ustedes el comienzo de nuestra vida juntos.
+      </p>
+      <div class="date-pill">18 de Marzo · 2027</div>
+      <div class="scroll-hint">Desliza para continuar ↓</div>
+    </section>
+
+    <!-- Contador Regresivo -->
+    <section class="card" id="countdown-section">
+      <h2>Faltan</h2>
+      <div class="divider"></div>
+      <div class="countdown-grid" id="countdown">
+        <div class="count-box">
+          <span class="count-num" id="cd-days">00</span>
+          <span class="count-label">Días</span>
+        </div>
+        <div class="count-box">
+          <span class="count-num" id="cd-hours">00</span>
+          <span class="count-label">Horas</span>
+        </div>
+        <div class="count-box">
+          <span class="count-num" id="cd-mins">00</span>
+          <span class="count-label">Min</span>
+        </div>
+        <div class="count-box">
+          <span class="count-num" id="cd-secs">00</span>
+          <span class="count-label">Seg</span>
+        </div>
+      </div>
+      <p id="cd-done" style="display:none; font-weight:500; color:var(--gold-dark); margin-top:14px;">
+        ¡Hoy es el gran día!
+      </p>
+    </section>
+
+   <!-- Sección de Detalles -->
+    <section class="card">
+      <h2>Ceremonia &amp; Recepción</h2>
+      <div class="divider"></div>
+
+      <p><strong>Fecha:</strong> Jueves 18 de marzo de 2027</p>
+      <p><strong>Código de vestimenta:</strong> Formal / Elegante</p>
+
+      <div class="divider" style="margin:22px auto;"></div>
+
+      <h3 style="font-size:1.7rem; color:var(--ink); margin-bottom:6px;">Ceremonia Religiosa</h3>
+      <p><strong>4:00 p.m.</strong> · Capilla de Nuestra Señora de Guadalupe</p>
+      <p style="font-size:0.9rem;">Álvaro Obregón 300, Cerrito de la reina, 45400 Tonalá, Jal.</p>
+      <div style="margin:14px 0 26px;">
+        <a
+          href="https://maps.app.goo.gl/ZpPbVJNqtWbvE2Rt7"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline"
+          style="display:inline-block; text-decoration:none;"
+        >
+          Ver Iglesia en Maps
+        </a>
+      </div>
+
+      <h3 style="font-size:1.7rem; color:var(--ink); margin-bottom:6px;">Recepción</h3>
+      <p><strong>Quinta Real las Palmas</strong></p>
+      <p style="font-size:0.9rem;">División del Nte. 169, Francisco Villa, 45402 Tonalá, Jal.</p>
+      <div style="margin-top:14px;">
+        <a
+          href="https://maps.app.goo.gl/dEyrgEvj2nSDoy2n6"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline"
+          style="display:inline-block; text-decoration:none;"
+        >
+          Ver Salón en Maps
+        </a>
+      </div>
+<p><strong>Código de vestimenta:</strong> Formal Casual</p>
+      <p style="font-size:0.88rem; margin-top:-6px;">
+        (Elegante pero cómodo · Se sugiere evitar el color blanco)
+      </p>
+    </section>
+
+    <!-- Sección RSVP -->
+    <section class="card" id="rsvp">
+      <h2>Confirma tu Asistencia</h2>
+      <div class="divider"></div>
+      <p>
+        Contamos con un cupo limitado de <strong>100 boletos</strong>. Para mantener todo ordenado,
+        indica si nos acompañarás y registra el nombre de cada invitado.
+      </p>
+
+      <div class="rsvp-actions">
+        <button type="button" class="btn btn-primary" onclick="mostrarFormulario('Confirmado')">
+          Confirmar Asistencia
+        </button>
+        <button type="button" class="btn btn-outline" onclick="mostrarFormulario('No asistirá')">
+          No Asistiré
+        </button>
+      </div>
+
+      <!-- Formulario Confirmar (Nombre + 3 invitados) -->
+      <form class="rsvp-form" id="formConfirmar" onsubmit="enviarRespuesta(event, 'Confirmado')">
+        <div class="field">
+          <label for="nombrePrincipalC">Tu nombre completo *</label>
+          <input type="text" id="nombrePrincipalC" required placeholder="Ej. Juan Pérez López" />
+        </div>
+
+        <div class="guests-box">
+          <h3>Invitados registrados (hasta 3)</h3>
+          <p class="guests-note">
+            Escribe el nombre completo de cada uno de los 3 invitados de tu pase (deja en blanco los que no utilices).
+          </p>
+          <div class="field">
+            <label for="inv1">Invitado 1 *</label>
+            <input type="text" id="inv1" required placeholder="Nombre completo del invitado 1" />
+          </div>
+          <div class="field">
+            <label for="inv2">Invitado 2</label>
+            <input type="text" id="inv2" placeholder="Nombre completo del invitado 2" />
+          </div>
+          <div class="field">
+            <label for="inv3">Invitado 3</label>
+            <input type="text" id="inv3" placeholder="Nombre completo del invitado 3" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="msgConfirmar">Mensaje para los novios (opcional)</label>
+          <textarea id="msgConfirmar" rows="2" placeholder="¡Ahí estaremos celebrando con ustedes!"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;">Enviar Confirmación</button>
+      </form>
+
+      <!-- Formulario No Asistiré -->
+      <form class="rsvp-form" id="formNoAsistir" onsubmit="enviarRespuesta(event, 'No asistirá')">
+        <div class="field">
+          <label for="nombrePrincipalN">Tu nombre completo *</label>
+          <input type="text" id="nombrePrincipalN" required placeholder="Ej. Juan Pérez López" />
+        </div>
+        <div class="field">
+          <label for="msgNo">Mensaje para Francisco &amp; Nereida (opcional)</label>
+          <textarea id="msgNo" rows="2" placeholder="Muchas felicidades en su gran día..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-outline" style="width:100%;">Registrar Respuesta</button>
+      </form>
+
+      <div id="statusMsg" class="status-msg"></div>
+    </section>
+
+    <footer>
+      Francisco &amp; Nereida · 18 de marzo de 2027
+    </footer>
+  </main>
+
+  <script>
+    // PEGA AQUÍ LA URL DE TU GOOGLE APPS SCRIPT IMPLEMENTADO
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz27OJPzTdymqB9W1yDtPmAn2nEuhZEkZ1CqJq_zfuDvCBZ8Tv4GDbY40A7YKDWW7Bl/exec";
+
+    // Contador regresivo al 18 de marzo de 2027 (puedes ajustar la hora si ya la tienes)
+    const bodaFecha = new Date("2027-03-18T17:00:00-06:00").getTime();
+
+    function actualizarContador() {
+      const ahora = Date.now();
+      const diff = bodaFecha - ahora;
+
+      if (diff <= 0) {
+        document.getElementById("countdown").style.display = "none";
+        document.getElementById("cd-done").style.display = "block";
+        return;
+      }
+
+      const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const segs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("cd-days").textContent = String(dias).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(horas).padStart(2, "0");
+      document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
+      document.getElementById("cd-secs").textContent = String(segs).padStart(2, "0");
+    }
+
+    actualizarContador();
+    setInterval(actualizarContador, 1000);
+
+    // Control del botón flotante de música
+    const bgMusic = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+    const musicLabel = document.getElementById("musicLabel");
+
+    function toggleMusic() {
+      if (bgMusic.paused) {
+        bgMusic.play().then(() => {
+          musicBtn.classList.add("playing");
+          musicLabel.textContent = "Pausar";
+        }).catch(() => {
+          musicLabel.textContent = "Sin audio";
+        });
+      } else {
+        bgMusic.pause();
+        musicBtn.classList.remove("playing");
+        musicLabel.textContent = "Música";
+      }
+    }
+
+    // Movimiento dinámico de las decoraciones hacia los costados al bajar
+    const decorLeft = document.getElementById('decorLeft');
+    const decorRight = document.getElementById('decorRight');
+
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      const offset = Math.min(y * 0.14, 90);
+      const tilt = Math.min(y * 0.015, 10);
+
+      decorLeft.style.transform = `translateY(-50%) translateX(-${offset}px) rotate(-${tilt}deg)`;
+      decorRight.style.transform = `translateY(-50%) translateX(${offset}px) scaleX(-1) rotate(-${tilt}deg)`;
+    }, { passive: true });
+
+    function mostrarFormulario(tipo) {
+      const fC = document.getElementById('formConfirmar');
+      const fN = document.getElementById('formNoAsistir');
+      const msg = document.getElementById('statusMsg');
+      msg.className = 'status-msg';
+      msg.textContent = '';
+
+      if (tipo === 'Confirmado') {
+        fC.classList.add('active');
+        fN.classList.remove('active');
+        fC.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        fN.classList.add('active');
+        fC.classList.remove('active');
+        fN.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    async function enviarRespuesta(e, estado) {
+      e.preventDefault();
+      const status = document.getElementById('statusMsg');
+      status.className = 'status-msg';
+      status.style.display = 'block';
+      status.textContent = 'Guardando tu respuesta...';
+
+      let payload = { estado };
+
+      if (estado === 'Confirmado') {
+        const i1 = document.getElementById('inv1').value.trim();
+        const i2 = document.getElementById('inv2').value.trim();
+        const i3 = document.getElementById('inv3').value.trim();
+        const total = [i1, i2, i3].filter(Boolean).length;
+
+        payload.nombrePrincipal = document.getElementById('nombrePrincipalC').value.trim();
+        payload.invitado1 = i1;
+        payload.invitado2 = i2;
+        payload.invitado3 = i3;
+        payload.totalBoletos = total;
+        payload.mensaje = document.getElementById('msgConfirmar').value.trim();
+      } else {
+        payload.nombrePrincipal = document.getElementById('nombrePrincipalN').value.trim();
+        payload.totalBoletos = 0;
+        payload.mensaje = document.getElementById('msgNo').value.trim();
+      }
+
+      if (SCRIPT_URL.includes("TU_URL_DE_APPS_SCRIPT")) {
+        status.className = 'status-msg err';
+        status.textContent = 'Aún falta pegar la URL de Google Apps Script en el código (SCRIPT_URL).';
+        return;
+      }
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+
+        if (data.ok) {
+          status.className = 'status-msg ok';
+          status.textContent = data.mensaje;
+          e.target.reset();
+        } else {
+          status.className = 'status-msg err';
+          status.textContent = data.mensaje;
+        }
+      } catch (err) {
+        status.className = 'status-msg err';
+        status.textContent = 'No se pudo conectar con la hoja de respuestas. Intenta de nuevo en unos segundos.';
+      }
+    }
+  </script>
+</body>
+</html>
