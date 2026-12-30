@@ -8,6 +8,31 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
+/* Pantalla de bienvenida para iniciar la música al entrar */
+    .welcome-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    .welcome-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .welcome-overlay h2 {
+      font-size: clamp(2.4rem, 7vw, 4rem);
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
     :root {
       --bg: #faf7f2;
       --surface: #ffffff;
@@ -458,10 +483,6 @@
           Ver Salón en Maps
         </a>
       </div>
-<p><strong>Código de vestimenta:</strong> Formal Casual</p>
-      <p style="font-size:0.88rem; margin-top:-6px;">
-        (Elegante pero cómodo · Se sugiere evitar el color blanco)
-      </p>
     </section>
 
     <!-- Sección RSVP -->
